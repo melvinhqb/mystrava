@@ -1,8 +1,30 @@
-import { rmSync } from 'node:fs';
+import { readFileSync, rmSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath, URL } from 'node:url';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
+import { injectConfig, loadConfig, START } from './scripts/config.ts';
+
+/** Fichier de configuration ; MYSTRAVA_CONFIG permet d'en utiliser un autre, hors du dépôt par exemple. */
+const CONFIG_FILE = resolve(process.env.MYSTRAVA_CONFIG || 'mystrava.config.yml');
+
+/** Inscrit la configuration dans index.html ; en dev, recharge la page quand le fichier change. */
+function appConfig(): Plugin {
+  return {
+    name: 'app-config',
+    transformIndexHtml: {
+      order: 'post',
+      // Storybook réutilise cette configuration Vite avec sa propre page, sans repères : elle n'est pas modifiée.
+      handler: (html) => html.includes(START)
+        ? injectConfig(html, loadConfig(CONFIG_FILE), readFileSync('public/favicon.svg', 'utf8'))
+        : html,
+    },
+    configureServer(server) {
+      server.watcher.add(CONFIG_FILE);
+      server.watcher.on('all', (_, file) => { if (resolve(file) === CONFIG_FILE) server.ws.send({ type: 'full-reload' }); });
+    },
+  };
+}
 
 /** Démo en ligne : après un `npm run sync` local, public/ contient de vraies données ; on ne les publie jamais. */
 function excludeStravaData(): Plugin {
@@ -18,7 +40,7 @@ function excludeStravaData(): Plugin {
 // base relative : le site fonctionne quel que soit le sous-chemin.
 export default defineConfig({
   base: './',
-  plugins: [react(), excludeStravaData()],
+  plugins: [react(), appConfig(), excludeStravaData()],
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },

@@ -1,15 +1,17 @@
 // Serveur de l'image Docker : sert le build statique (dist/) et rafraîchit data.json périodiquement.
-// Node.js >= 24 (exécute le TypeScript directement), sans dépendance.
-// Variables : PORT (8080), STATIC_DIR (dist), SYNC_INTERVAL_HOURS (12) et les secrets STRAVA_*.
+// Node.js >= 24 (exécute le TypeScript directement) ; seule dépendance : yaml.
+// Variables : PORT (8080), STATIC_DIR (dist), SYNC_INTERVAL_HOURS (12), MYSTRAVA_CONFIG (mystrava.config.yml) et les secrets STRAVA_*.
 
-import { createReadStream } from 'node:fs';
+import { createReadStream, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { stat } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { extname, join, normalize, resolve, sep } from 'node:path';
+import { injectConfig, loadConfig } from './config.ts';
 import { hasStravaSecrets, syncStrava } from './fetch-strava.ts';
 
 const PORT = Number(process.env.PORT) || 8080;
 const ROOT = resolve(process.env.STATIC_DIR || 'dist');
+const CONFIG_FILE = resolve(process.env.MYSTRAVA_CONFIG || 'mystrava.config.yml');
 const DATA_FILE = join(ROOT, 'data.json');
 const SYNC_INTERVAL = (Number(process.env.SYNC_INTERVAL_HOURS) || 12) * 3600_000;
 
@@ -25,6 +27,24 @@ const MIME: Record<string, string> = {
 };
 
 const log = (msg: string) => console.log(`[${new Date().toISOString()}] ${msg}`);
+
+// ---------- Configuration ----------
+
+// Un fichier monté dans le conteneur remplace la configuration inscrite au build. Invalide, il arrête le serveur.
+if (existsSync(CONFIG_FILE)) {
+  try {
+    const page = join(ROOT, 'index.html');
+    const favicon = readFileSync(join(ROOT, 'favicon.svg'), 'utf8');
+    writeFileSync(page, injectConfig(readFileSync(page, 'utf8'), loadConfig(CONFIG_FILE), favicon));
+    log(`Configuration : ${CONFIG_FILE}.`);
+  } catch (err) {
+    log((err as Error).message);
+    process.exit(1);
+  }
+} else if (process.env.MYSTRAVA_CONFIG) {
+  log(`Fichier de configuration introuvable : ${CONFIG_FILE}.`);
+  process.exit(1);
+}
 
 // ---------- Synchronisation ----------
 

@@ -1,7 +1,13 @@
+/* La couleur principale se règle dans mystrava.config.yml : les variables --accent*, --on-accent, --hero-start
+   et --heat-1 à 4 sont alors redéfinies par src/config/theme.ts. */
 :root {
   --accent: #FC4C02;
   --accent-deep: #D93F00;
   --accent-soft: #FFE8DD;
+  /* Texte de la couleur principale, et texte posé dessus. */
+  --accent-text: var(--accent);
+  --on-accent: #FFFFFF;
+  --hero-start: #FF6A1F;
   --bg: #F4F2EF;
   --tile: #FFFFFF;
   --tile-alt: #FBFAF8;
@@ -98,7 +104,7 @@ code {
   display: grid;
   place-items: center;
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   font-weight: 800;
   font-size: 16px;
   overflow: hidden;
@@ -146,7 +152,7 @@ code {
 
 .segmented button[aria-pressed="true"] {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 button:focus-visible, a:focus-visible {
@@ -258,23 +264,23 @@ main {
 /* ---------- Tuile héros ---------- */
 
 .hero {
-  background: linear-gradient(150deg, #FF6A1F 0%, var(--accent) 45%, var(--accent-deep) 100%);
-  color: #fff;
+  background: linear-gradient(150deg, var(--hero-start) 0%, var(--accent) 45%, var(--accent-deep) 100%);
+  color: var(--on-accent);
 }
 
 .hero-large { padding: 26px; }
 
 .hero .label,
 .hero .sub,
-.hero .value small { color: rgba(255, 255, 255, .85); }
+.hero .value small { color: color-mix(in srgb, var(--on-accent) 85%, transparent); }
 
 /* Graphiques sur fond accentué (format medium). */
-.hero .chart .bar { fill: rgba(255, 255, 255, .85); }
-.hero .chart .bar:hover { fill: #fff; }
-.hero .chart .gridline { stroke: rgba(255, 255, 255, .3); }
-.hero .chart text { fill: rgba(255, 255, 255, .8); }
-.hero .chart .value-label { fill: #fff; }
-.hero .empty { color: rgba(255, 255, 255, .85); }
+.hero .chart .bar { fill: color-mix(in srgb, var(--on-accent) 85%, transparent); }
+.hero .chart .bar:hover { fill: var(--on-accent); }
+.hero .chart .gridline { stroke: color-mix(in srgb, var(--on-accent) 30%, transparent); }
+.hero .chart text { fill: color-mix(in srgb, var(--on-accent) 80%, transparent); }
+.hero .chart .value-label { fill: var(--on-accent); }
+.hero .empty { color: color-mix(in srgb, var(--on-accent) 85%, transparent); }
 
 .hero-value {
   margin-top: 8px;
@@ -293,7 +299,7 @@ main {
 
 .hero-sub {
   margin-top: 8px;
-  color: rgba(255, 255, 255, .85);
+  color: color-mix(in srgb, var(--on-accent) 85%, transparent);
   font-size: 14px;
 }
 
@@ -313,7 +319,7 @@ main {
 }
 
 .hero-meta div {
-  background: rgba(255, 255, 255, .14);
+  background: color-mix(in srgb, var(--on-accent) 14%, transparent);
   border-radius: 14px;
   padding: 10px 14px;
 }
@@ -529,7 +535,7 @@ main {
   height: 44px;
   border-radius: 12px;
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-text);
   line-height: 1;
   text-align: center;
 }
@@ -553,7 +559,7 @@ main {
 .run-dist small { display: block; font-size: 12px; font-weight: 500; color: var(--muted); }
 
 .small-link { text-decoration: none; }
-.small-link:hover { color: var(--accent); }
+.small-link:hover { color: var(--accent-text); }
 
 /* ---------- Totaux ---------- */
 
@@ -579,7 +585,7 @@ main {
   overflow: hidden;
   text-overflow: ellipsis;
   font-size: 12px;
-  color: var(--accent);
+  color: var(--accent-text);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
@@ -604,7 +610,7 @@ main {
 }
 
 .eyebrow {
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: 700;
   font-size: 13px;
   text-transform: uppercase;
@@ -635,7 +641,7 @@ main {
 }
 
 .btn-ghost { border: 1.5px solid var(--line); }
-.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent-text); }
 
 .status {
   text-align: center;
@@ -801,7 +807,7 @@ main {
 }
 
 .map-controls button + button { border-top: 1px solid var(--line); }
-.map-controls button:hover:not(:disabled) { background: var(--accent-soft); color: var(--accent); }
+.map-controls button:hover:not(:disabled) { background: var(--accent-soft); color: var(--accent-text); }
 .map-controls button:disabled { color: var(--line); cursor: default; }
 
 /* ---------- Personnalisation ---------- */
@@ -820,8 +826,8 @@ main {
   cursor: pointer;
 }
 
-.btn-pill:hover { color: var(--accent); }
-.btn-pill.primary { background: var(--accent); color: #fff; }
+.btn-pill:hover { color: var(--accent-text); }
+.btn-pill.primary { background: var(--accent); color: var(--on-accent); }
 .btn-pill.primary:hover { background: var(--accent-deep); }
 
 .bento.editing .tile { animation: none; }
@@ -919,7 +925,7 @@ main {
   font-weight: 700;
 }
 
-.tile-edit-bar button:hover:not(:disabled) { background: var(--accent-soft); color: var(--accent); }
+.tile-edit-bar button:hover:not(:disabled) { background: var(--accent-soft); color: var(--accent-text); }
 .tile-edit-bar button:disabled { color: var(--line); cursor: default; }
 
 .tile-edit-group {
@@ -953,7 +959,7 @@ main {
 }
 
 .add-tile span { font-size: 30px; line-height: 1; }
-.add-tile:hover { border-color: var(--accent); color: var(--accent); }
+.add-tile:hover { border-color: var(--accent); color: var(--accent-text); }
 
 .widget-dialog {
   width: min(520px, calc(100vw - 32px));
@@ -1028,7 +1034,7 @@ main {
   cursor: pointer;
 }
 
-.widget-sizes button:hover { border-color: var(--accent); color: var(--accent); }
+.widget-sizes button:hover { border-color: var(--accent); color: var(--accent-text); }
 
 .size-preview {
   width: calc(var(--c) * 9px + (var(--c) - 1) * 2px);

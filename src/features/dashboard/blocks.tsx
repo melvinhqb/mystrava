@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import type { TileSize } from '@/components/ui';
+import { BLOCK_SIZES } from '@/config/blocks';
 import type { DashboardData, Period, Run } from '@/types/strava';
 import { DistanceBucketsTile } from './components/DistanceBucketsTile';
 import { DistanceTile } from './components/DistanceTile';
@@ -49,69 +50,69 @@ const defineBlock = <S extends TileSize, O = never>(block: BlockDefinition<S, O>
 
 /**
  * Catalogue des blocs du tableau de bord et des formats que chacun supporte.
- * Pour proposer un nouveau format, l'ajouter à `sizes` et au type de la prop `size` du composant.
+ * Pour proposer un nouveau format, l'ajouter à `BLOCK_SIZES` (src/config/blocks.ts) et au type de la prop `size` du composant.
  */
 export const blocks = {
   distance: defineBlock({
     label: 'Distance parcourue',
-    sizes: ['1:1', '2:1', '2:2'],
+    sizes: BLOCK_SIZES.distance,
     render: (c, size) => (
       <DistanceTile size={size} runs={c.runs} prevRuns={c.prevRuns} allRuns={c.all} period={c.period} spanDays={c.spanDays} />
     ),
   }),
   'kpi-runs': defineBlock({
     label: 'Sorties',
-    sizes: ['1:1'],
+    sizes: BLOCK_SIZES['kpi-runs'],
     render: (c, size) => <RunCountKpi size={size} {...c} />,
   }),
   'kpi-time': defineBlock({
     label: 'Temps de course',
-    sizes: ['1:1'],
+    sizes: BLOCK_SIZES['kpi-time'],
     render: (c, size) => <MovingTimeKpi size={size} {...c} />,
   }),
   pace: defineBlock({
     label: 'Allure moyenne',
-    sizes: ['1:1', '2:1', '2:2'],
+    sizes: BLOCK_SIZES.pace,
     render: (c, size) => <PaceTile size={size} runs={c.runs} prevRuns={c.prevRuns} allRuns={c.all} />,
   }),
   'kpi-elevation': defineBlock({
     label: 'Dénivelé positif',
-    sizes: ['1:1'],
+    sizes: BLOCK_SIZES['kpi-elevation'],
     render: (c, size) => <ElevationKpi size={size} {...c} />,
   }),
   records: defineBlock({
     label: 'Records',
-    sizes: ['1:2'],
+    sizes: BLOCK_SIZES.records,
     render: (c, size) => <RecordsTile size={size} runs={c.runs} />,
   }),
   streak: defineBlock({
     label: 'Régularité',
-    sizes: ['1:1', '2:1', '2:2', '4:1'],
+    sizes: BLOCK_SIZES.streak,
     render: (c, size) => <RegularityTile size={size} runs={c.all} />,
   }),
   'heart-rate': defineBlock({
     label: 'Fréquence cardiaque',
-    sizes: ['1:1', '2:1'],
+    sizes: BLOCK_SIZES['heart-rate'],
     render: (c, size) => <HeartRateTile size={size} runs={c.runs} />,
   }),
   weekday: defineBlock({
     label: 'Jours de sortie',
-    sizes: ['1:1'],
+    sizes: BLOCK_SIZES.weekday,
     render: (c, size) => <WeekdayTile size={size} runs={c.runs} />,
   }),
   'distance-buckets': defineBlock({
     label: 'Distances',
-    sizes: ['1:1'],
+    sizes: BLOCK_SIZES['distance-buckets'],
     render: (c, size) => <DistanceBucketsTile size={size} runs={c.runs} />,
   }),
   'recent-runs': defineBlock({
     label: 'Dernières sorties',
-    sizes: ['2:2'],
+    sizes: BLOCK_SIZES['recent-runs'],
     render: (c, size) => <RecentRunsTile size={size} runs={c.all} athleteId={c.data.athlete.id} demo={c.data.demo} />,
   }),
   map: defineBlock({
     label: 'Carte des sorties',
-    sizes: ['2:2', '1:1', '4:2'],
+    sizes: BLOCK_SIZES.map,
     parseOptions: parseMapView,
     render: (c, size, { options, editing, onOptionsChange }) => (
       <MapTile
@@ -127,7 +128,7 @@ export const blocks = {
   }),
   totals: defineBlock({
     label: 'Totaux',
-    sizes: ['2:1'],
+    sizes: BLOCK_SIZES.totals,
     render: (c, size) => <TotalsTile size={size} stats={c.data.stats} />,
   }),
 };

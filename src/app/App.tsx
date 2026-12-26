@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
+import type { AppConfig } from '@/config';
 import { Footer, Topbar, WelcomeScreen } from '@/components/layout';
 import {
   Dashboard,
-  DEFAULT_PERIOD,
   isPeriod,
   LayoutControls,
   PeriodSelector,
@@ -12,10 +12,10 @@ import { usePersistentState } from '@/hooks/usePersistentState';
 import { useStravaData } from '@/hooks/useStravaData';
 import { athleteName } from '@/lib/athlete';
 
-export function App() {
+export function App({ config }: { config: AppConfig }) {
   const state = useStravaData();
-  const [period, setPeriod] = usePersistentState('running.period', DEFAULT_PERIOD, isPeriod);
-  const { layout, setLayout, reset } = useDashboardLayout();
+  const [period, setPeriod] = usePersistentState('running.period', config.period, isPeriod);
+  const { layout, setLayout, reset } = useDashboardLayout(config);
   const [editing, setEditing] = useState(false);
   const data = state.status === 'ready' ? state.data : null;
 
@@ -36,7 +36,7 @@ export function App() {
         actions={data && (
           <>
             <PeriodSelector value={period} onChange={setPeriod} />
-            <LayoutControls editing={editing} onEditingChange={setEditing} onReset={reset} />
+            {config.customization && <LayoutControls editing={editing} onEditingChange={setEditing} onReset={reset} />}
           </>
         )}
       />

@@ -1,0 +1,35 @@
+# Configuration de MyStrava, appliquée au build (ou au démarrage de l'image Docker).
+# Toutes les options sont facultatives. Une erreur dans ce fichier arrête le build, avec une explication.
+# Documentation : docs/configuration.md
+
+# Bouton « Personnaliser » : chaque visiteur peut réorganiser le tableau de bord dans son navigateur.
+# false : le bouton disparaît et tout le monde voit la disposition ci-dessous.
+customization: true
+
+# Période affichée à la première visite : 30, 90, 365 (jours) ou all.
+period: 365
+
+theme:
+  # Couleur principale. Les guillemets sont obligatoires.
+  # Les autres nuances (fonds, graphiques, calendrier, thème sombre) en sont déduites.
+  accent: "#FC4C02"
+
+# Blocs affichés, dans l'ordre de remplissage de la grille (4 colonnes). Un bloc absent n'est pas affiché.
+# size : colonnes:lignes, parmi les formats indiqués.
+layout:
+  - { block: distance, size: "2:2" } #         1:1, 2:1, 2:2
+  - { block: kpi-runs, size: "1:1" } #         1:1
+  - { block: kpi-time, size: "1:1" } #         1:1
+  - { block: kpi-elevation, size: "1:1" } #    1:1
+  - { block: heart-rate, size: "1:1" } #       1:1, 2:1
+  - { block: recent-runs, size: "2:2" } #      2:2
+  - { block: records, size: "1:2" } #          1:2
+  - { block: weekday, size: "1:1" } #          1:1
+  - { block: distance-buckets, size: "1:1" } # 1:1
+  - { block: streak, size: "4:1" } #           1:1, 2:1, 2:2, 4:1
+  - { block: pace, size: "2:1" } #             1:1, 2:1, 2:2
+  - { block: totals, size: "2:1" } #           2:1
+  - block: map #                               1:1, 2:2, 4:2
+    size: "4:2"
+    # Vue de départ de la carte. Sans elle, la carte se centre sur la zone la plus parcourue.
+    # options: { center: [48.8566, 2.3522], zoom: 12 }
