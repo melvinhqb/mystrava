@@ -1,7 +1,7 @@
 # Image Docker
 
 L'application est publiée sous forme d'image Docker sur GitHub Container Registry à chaque release,
-pour l'héberger ailleurs que sur GitHub Pages (VPS, NAS, Raspberry Pi…).
+pour l'héberger avec ses propres données (VPS, NAS, Raspberry Pi…).
 
 ```
 ghcr.io/melvinhqb/mystrava:<version>   # ex. 1.2.0, 1.2, 1, latest
@@ -55,7 +55,7 @@ deux scripts.
 Le conteneur tourne avec l'utilisateur non privilégié `node`. Les fichiers de `assets/` (noms avec hash)
 sont mis en cache un an, `index.html` et `data.json` sont revalidés à chaque visite.
 
-> Storybook n'est pas inclus dans l'image : il reste publié sur GitHub Pages.
+> Storybook n'est pas inclus dans l'image.
 
 ## Publier une release
 

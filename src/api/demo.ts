@@ -1,5 +1,6 @@
 // Données de démonstration : ~2 ans de course à pied générés de façon déterministe,
-// au même format que data.json. Utilisées en dev quand data.json est absent, et par les stories Storybook.
+// au même format que data.json. Utilisées par la démo en ligne, en dev quand data.json est absent,
+// et par les stories Storybook.
 
 import { encodePolyline } from '@/lib/polyline';
 import type { LatLng, RawRun, StravaData, Totals } from '@/types/strava';
@@ -103,7 +104,7 @@ export function makeDemoData(): StravaData {
   const yearStart = `${today.getFullYear()}-01-01`;
 
   return {
-    athlete: { firstname: 'Coureur', lastname: 'Démo', profile: null, city: 'Paris', cityCenter: PARIS },
+    athlete: { firstname: 'John', lastname: 'Doe', profile: null, city: 'Paris', cityCenter: PARIS },
     stats: {
       all: totals(runs),
       ytd: totals(runs.filter((r) => r.date >= yearStart)),

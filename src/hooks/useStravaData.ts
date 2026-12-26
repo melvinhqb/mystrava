@@ -8,14 +8,19 @@ export type DataState =
   | { status: 'error'; message: string }
   | { status: 'ready'; data: DashboardData };
 
-// Données de démo, en dev uniquement : en prod, la condition vaut false et Vite retire le module du bundle.
+// Build de la démo en ligne (`npm run build:demo`) : toujours les données fictives, jamais data.json.
+const IS_DEMO = import.meta.env.MODE === 'demo';
+
+// Hors démo, les conditions sont connues au build : Vite retire le générateur de données fictives du bundle.
 async function loadData(): Promise<StravaData | null> {
-  const data = await fetchStravaData();
-  if (data || !import.meta.env.DEV) return data;
+  if (!IS_DEMO) {
+    const data = await fetchStravaData();
+    if (data || !import.meta.env.DEV) return data;
+  }
   return (await import('@/api/demo')).makeDemoData();
 }
 
-/** Charge data.json ; en dev, se rabat sur les données de démo s'il n'existe pas. */
+/** Charge data.json ; données fictives dans le build de démo, ou en dev s'il n'existe pas. */
 export function useStravaData(): DataState {
   const [state, setState] = useState<DataState>({ status: 'loading' });
 

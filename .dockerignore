@@ -7,6 +7,7 @@ public/data.json
 .github
 node_modules
 dist
+dist-demo
 storybook-static
 docs
 *.log

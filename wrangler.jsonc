@@ -1,0 +1,12 @@
+{
+  // Démo publique (données fictives, John Doe) : fichiers statiques seuls, sans code serveur ni secret.
+  "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
+  "name": "mystrava-demo",
+  "compatibility_date": "2026-12-01",
+  // Pas d'adresse *.workers.dev ni d'URL de prévisualisation : la démo n'existe que sur son domaine.
+  "workers_dev": false,
+  "preview_urls": false,
+  // Convention des démos : <projet>.demo.melvinhqb.com. Cloudflare crée le DNS et le certificat au déploiement.
+  "routes": [{ "pattern": "mystrava.demo.melvinhqb.com", "custom_domain": true }],
+  "assets": { "directory": "./dist-demo" }
+}
