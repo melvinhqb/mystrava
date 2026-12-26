@@ -6,8 +6,7 @@ export function WelcomeScreen() {
         <p className="eyebrow">Tableau de bord course à pied</p>
         <h1>Données bientôt<br />disponibles.</h1>
         <p className="muted">
-          Les sorties Strava n'ont pas encore été synchronisées. Relancez la GitHub Action
-          « Déploiement GitHub Pages ».
+          Les sorties Strava n'ont pas encore été synchronisées.
         </p>
       </div>
     </section>

@@ -2,7 +2,7 @@
   "name": "mystrava",
   "private": true,
   "version": "1.0.0",
-  "description": "Tableau de bord public de mes performances en course à pied, alimenté par l'API Strava.",
+  "description": "Tableau de bord de course à pied, alimenté par l'API Strava.",
   "type": "module",
   "engines": {
     "node": ">=20.19"

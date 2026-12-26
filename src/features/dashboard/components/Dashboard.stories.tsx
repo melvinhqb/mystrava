@@ -24,7 +24,7 @@ const inMain: Story['decorators'] = [(Story) => <main><Story /></main>];
 
 export const Grille: Story = { decorators: inMain };
 
-/** Page complète, telle que servie sur GitHub Pages en mode démo. */
+/** Page complète, telle que servie en mode démo. */
 export const PageComplete: Story = {
   render: function Render(args) {
     const [period, setPeriod] = useState<Period>(args.period);

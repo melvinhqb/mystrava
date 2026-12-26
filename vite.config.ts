@@ -15,7 +15,7 @@ function excludeStravaData(): Plugin {
   };
 }
 
-// base relative : le site fonctionne quel que soit le sous-chemin GitHub Pages (/mystrava/…).
+// base relative : le site fonctionne quel que soit le sous-chemin.
 export default defineConfig({
   base: './',
   plugins: [react(), excludeStravaData()],

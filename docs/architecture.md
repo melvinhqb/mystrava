@@ -3,15 +3,13 @@
 ## Vue d'ensemble
 
 ```
-GitHub Action deploy.yml (2×/jour + push sur main)
-  ├─ npm run sync ──API Strava──▶ public/data.json   (fichier temporaire, ignoré par git)
-  ├─ build Vite + Storybook ────▶ dist/
-  └─ publication ───────────────▶ GitHub Pages ──▶ navigateur (cache HTTP)
+npm run sync ──API Strava──▶ public/data.json   (ignoré par git)
+build Vite ────────────────▶ dist/ ──▶ hébergement statique ou Docker ──▶ navigateur (cache HTTP)
 ```
 
-Le site est **entièrement statique** : la page lit `data.json` au chargement. Ce fichier n'existe que dans
-l'artefact publié sur GitHub Pages : **les données ne sont jamais commitées dans le dépôt**. Les secrets Strava
-ne servent qu'à la GitHub Action.
+Le site est **entièrement statique** : la page lit `data.json` au chargement. **Les données ne sont jamais commitées
+dans le dépôt**, et les secrets Strava ne servent qu'au script de synchronisation. La démo en ligne, elle, n'utilise
+que des données fictives (voir [deployment.md](deployment.md)).
 
 Côté navigateur, `data.json` est gardé dans le cache HTTP et revalidé à chaque visite (`cache: 'no-cache'`,
 requête conditionnelle par ETag) ; une fois chargées, les données restent en mémoire (état React).

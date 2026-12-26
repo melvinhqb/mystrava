@@ -4,12 +4,11 @@
 
 # MyStrava
 
-**Tableau de bord public de mes performances en course à pied, alimenté par l'API Strava.**
+**Tableau de bord de course à pied, alimenté par l'API Strava.**
 
 **[Voir la démo →](https://mystrava.demo.melvinhqb.com)** (données fictives, John Doe)
 
 [![Démo](https://github.com/melvinhqb/mystrava/actions/workflows/deploy-demo.yml/badge.svg)](https://github.com/melvinhqb/mystrava/actions/workflows/deploy-demo.yml)
-[![Déploiement](https://github.com/melvinhqb/mystrava/actions/workflows/deploy.yml/badge.svg)](https://github.com/melvinhqb/mystrava/actions/workflows/deploy.yml)
 [![Release](https://img.shields.io/github/v/release/melvinhqb/mystrava)](https://github.com/melvinhqb/mystrava/releases)
 
 </div>
@@ -17,8 +16,8 @@
 ---
 
 Une page statique en style **bento**, responsive, claire ou sombre selon le système, aux couleurs de Strava (`#FC4C02`).
-Les données sont récupérées deux fois par jour par une GitHub Action au moment du déploiement : elles ne sont
-jamais commitées dans le dépôt, et aucun secret ni connexion n'est nécessaire côté visiteur.
+Les données sont récupérées par un script (`npm run sync`) ou par l'image Docker : elles ne sont jamais commitées
+dans le dépôt, et aucun secret ni connexion n'est nécessaire côté visiteur.
 
 ## Prérequis
 
@@ -27,7 +26,7 @@ jamais commitées dans le dépôt, et aucun secret ni connexion n'est nécessair
 
 - un compte **Strava avec abonnement payant** ;
 - **Node.js ≥ 20.19** (22 recommandé, voir `.nvmrc`) pour le développement, ou Docker ;
-- un dépôt GitHub (GitHub Pages et Actions) pour le déploiement automatique.
+- pour l'héberger : Docker, ou n'importe quel hébergeur de fichiers statiques.
 
 ## Fonctionnalités
 
@@ -52,8 +51,8 @@ simplifiés et privés de leurs 300 premiers et derniers mètres, pour ne pas r�
 | Build | [Vite](https://vite.dev) |
 | Composants | [Storybook](https://storybook.js.org) (+ addon accessibilité) |
 | Qualité | ESLint, `tsc` en mode strict |
-| Données | API Strava → `data.json` généré au déploiement (jamais commité) |
-| Hébergement | GitHub Pages, ou image Docker publiée sur GHCR |
+| Données | API Strava → `data.json` généré par `npm run sync` (jamais commité) |
+| Hébergement | Image Docker publiée sur GHCR, ou fichiers statiques |
 
 ## Démarrage rapide
 
@@ -116,5 +115,5 @@ Détails dans [docs/architecture.md](docs/architecture.md).
 - [Architecture](docs/architecture.md) — organisation du code, flux de données, conventions
 - [Développement et Storybook](docs/development.md) — travailler sur l'interface, écrire des stories
 - [Configuration Strava](docs/strava-setup.md) — créer l'application Strava et les secrets du dépôt
-- [Déploiement](docs/deployment.md) — GitHub Actions et GitHub Pages
+- [Déploiement](docs/deployment.md) — démo en ligne et hébergement avec ses propres données
 - [Docker](docs/docker.md) — image, release et hébergement autonome

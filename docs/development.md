@@ -26,8 +26,8 @@ npm run sync
 ```
 
 `.env` est ignoré par git et chargé par le script avec `process.loadEnvFile()` (Node ≥ 20.12).
-Les variables déjà définies dans l'environnement ont la priorité : c'est ainsi que la GitHub Action
-fournit les secrets du dépôt. On peut aussi les passer directement :
+Les variables déjà définies dans l'environnement ont la priorité : c'est ainsi que
+Docker ou une CI fournissent les secrets. On peut aussi les passer directement :
 `STRAVA_CLIENT_ID=… STRAVA_CLIENT_SECRET=… STRAVA_REFRESH_TOKEN=… npm run sync`.
 
 > Ne créez pas de variables `VITE_*` contenant des secrets : Vite les intègre en clair dans le bundle publié.
@@ -40,7 +40,6 @@ npm run storybook   # http://localhost:6006
 
 Storybook sert de **catalogue de l'interface** : chaque composant y est visible dans ses différents états,
 ce qui permet de suivre l'UI/UX sans avoir à reproduire les situations dans l'application.
-Il est publié avec le site sur [`/storybook/`](https://melvinhqb.github.io/mystrava/storybook/).
 
 Sections :
 

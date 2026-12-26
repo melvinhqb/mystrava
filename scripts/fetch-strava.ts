@@ -1,5 +1,5 @@
-// Récupère mes courses sur l'API Strava et les écrit dans public/data.json (lu par la page publique).
-// Exécuté avant le build par .github/workflows/deploy.yml, et périodiquement par le serveur de l'image
+// Récupère les courses sur l'API Strava et les écrit dans public/data.json (lu par la page publique).
+// Exécuté avant le build, et périodiquement par le serveur de l'image
 // Docker (scripts/server.ts) : le fichier n'est jamais commité.
 // Usage : npm run sync (ou npx tsx scripts/fetch-strava.ts [fichier de sortie]).
 
@@ -31,7 +31,7 @@ interface StravaActivity {
 }
 
 // En local, les secrets peuvent être placés dans .env (voir .env.example).
-// Les variables déjà définies (secrets de la GitHub Action, variables du conteneur) ne sont pas écrasées.
+// Les variables déjà définies (secrets d'une CI, variables du conteneur) ne sont pas écrasées.
 try {
   process.loadEnvFile();
 } catch (err) {

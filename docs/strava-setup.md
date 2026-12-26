@@ -1,6 +1,6 @@
 # Configuration Strava
 
-La GitHub Action « Déploiement GitHub Pages » a besoin de trois secrets pour interroger l'API.
+La synchronisation (`npm run sync` ou l'image Docker) a besoin de trois secrets pour interroger l'API.
 
 > [!IMPORTANT]
 > Ces étapes nécessitent un **abonnement Strava payant**.
@@ -35,9 +35,9 @@ curl -X POST https://www.strava.com/oauth/token \
 
 Copiez la valeur de `refresh_token` dans la réponse.
 
-## 4. Ajouter les secrets au dépôt
+## 4. Fournir les secrets
 
-*Settings → Secrets and variables → Actions → New repository secret* :
+Dans `.env` en local (voir `.env.example`), ou en variables d'environnement avec Docker ou une CI :
 
 | Nom | Valeur |
 | --- | --- |
@@ -47,12 +47,10 @@ Copiez la valeur de `refresh_token` dans la réponse.
 
 ## 5. Première synchronisation
 
-Onglet *Actions → Déploiement GitHub Pages → Run workflow*. Le workflow récupère les données, construit
-le site et le publie. Les données ne sont jamais commitées.
+`npm run sync` écrit `public/data.json`, ignoré par git. Avec Docker, elle a lieu au démarrage du conteneur.
 
 ## Dépannage
 
-- **Échec de l'étape « Récupérer les données Strava »** : vérifiez les trois secrets ; rien n'est publié tant
-  qu'elle échoue, la version précédente du site reste en ligne.
+- **Échec de la synchronisation** : vérifiez les trois secrets ; le `data.json` précédent n'est pas modifié.
 - **Avertissement « nouveau refresh token »** : Strava a renouvelé le jeton ; mettez à jour le secret
   `STRAVA_REFRESH_TOKEN` avec la nouvelle valeur.
