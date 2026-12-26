@@ -10,6 +10,8 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
+# Adresse publique du site, pour l'image d'aperçu des liens (facultatif, voir docs/deployment.md).
+ARG VITE_SITE_URL=
 RUN npm run build && rm -f dist/data.json
 
 # ---------- Binaire Node de l'architecture cible ----------

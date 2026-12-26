@@ -15,6 +15,9 @@ function excludeStravaData(): Plugin {
   };
 }
 
+// Adresse publique du site, pour les aperçus de liens (index.html). Sans elle, les adresses restent relatives.
+process.env.VITE_SITE_URL = (process.env.VITE_SITE_URL ?? '').replace(/\/+$/, '');
+
 // base relative : le site fonctionne quel que soit le sous-chemin.
 export default defineConfig({
   base: './',

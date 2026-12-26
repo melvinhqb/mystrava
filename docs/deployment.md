@@ -29,6 +29,19 @@ Aucun n'utilise de vraies données ni de secret Strava.
 
 Vite est configuré avec `base: './'` : le site fonctionne quel que soit le sous-chemin.
 
+## Aperçu des liens et écran d'accueil
+
+`index.html` contient les métadonnées Open Graph, `public/manifest.webmanifest` celles de l'installation sur l'écran
+d'accueil. Les messageries et réseaux sociaux exigent une adresse complète pour l'image d'aperçu (`public/og.jpg`) :
+donnez celle du site au build, sinon l'aperçu s'affichera souvent sans image.
+
+```sh
+VITE_SITE_URL=https://mystrava.example.com npm run build
+```
+
+L'image Docker publiée ne connaît pas votre adresse : pour avoir l'image d'aperçu, construisez-la
+avec `docker build --build-arg VITE_SITE_URL=https://mystrava.example.com .`
+
 ## Points d'attention
 
 - **Données publiques** : `data.json` est accessible à quiconque peut ouvrir la page.
