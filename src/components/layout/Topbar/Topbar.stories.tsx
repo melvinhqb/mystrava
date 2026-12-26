@@ -7,7 +7,7 @@ const meta = {
   title: 'Layout/Topbar',
   component: Topbar,
   parameters: { layout: 'fullscreen' },
-  args: { athlete: { firstname: 'Coureur', lastname: 'Démo', city: 'Paris', profile: null } },
+  args: { athlete: { firstname: 'John', lastname: 'Doe', city: 'Paris', profile: null } },
 } satisfies Meta<typeof Topbar>;
 
 export default meta;

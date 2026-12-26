@@ -10,7 +10,7 @@ npm run dev
 `http://localhost:5173/` charge `public/data.json` s'il existe (créé par `npm run sync`, ignoré par git),
 sinon les **données de démo** (`src/api/demo.ts`). Pour revenir à la démo, supprimez `public/data.json`.
 
-Ce repli n'existe qu'en dev : en prod, le générateur de démo n'est pas inclus dans le bundle et l'absence
+Ce repli n'existe qu'en dev, et la démo en ligne (`npm run build:demo`) n'utilise que ces données : en prod, le générateur de démo n'est pas inclus dans le bundle et l'absence
 de `data.json` affiche l'écran d'accueil.
 
 ## Variables d'environnement

@@ -1,12 +1,24 @@
 # Déploiement
 
-Trois workflows GitHub Actions :
+Quatre workflows GitHub Actions :
 
 | Workflow | Déclencheur | Rôle |
 | --- | --- | --- |
 | `deploy.yml` — Déploiement GitHub Pages | 2×/jour (05:17 et 17:17 UTC), push sur `main`, manuel | Récupère les données Strava, build de l'app et de Storybook, publication sur Pages |
+| `deploy-demo.yml` — Démo | push sur `main`, manuel | Build de la démo (données fictives) et publication sur Cloudflare |
 | `ci.yml` — CI | pull request | Lint, build, build Storybook (sans données Strava) |
 | `release.yml` — Release | tag `X.Y.Z` | Image Docker sur GHCR et release GitHub (voir [docker.md](docker.md)) |
+
+## Démo en ligne
+
+<https://mystrava.demo.melvinhqb.com> montre l'application avec des données fictives, sous l'identité de John Doe
+(`src/api/demo.ts`). Elle est indépendante du déploiement GitHub Pages :
+
+- `npm run build:demo` construit dans `dist-demo/` une version qui ne charge jamais `data.json` ; si le fichier existe
+  en local, il est retiré du build ;
+- `wrangler.jsonc` décrit le Worker Cloudflare `mystrava-demo` (fichiers statiques seuls) et son domaine. Cloudflare
+  crée l'enregistrement DNS et le certificat au premier déploiement ;
+- `deploy-demo.yml` a besoin de deux secrets de dépôt : `CLOUDFLARE_API_TOKEN` et `CLOUDFLARE_ACCOUNT_ID`.
 
 ## Les données ne sont jamais commitées
 

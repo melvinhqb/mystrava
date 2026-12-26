@@ -24,11 +24,9 @@ export function App() {
     if (name) document.title = `${name} · Course à pied`;
   }, [data]);
 
-  const footerInfo = !data
+  const footerInfo = !data || data.demo
     ? undefined
-    : data.demo
-      ? 'Mode démo : données fictives'
-      : `${data.runs.length} sorties · mis à jour le ${new Date(data.fetchedAt).toLocaleString('fr-FR', { dateStyle: 'long', timeStyle: 'short' })}`;
+    : `${data.runs.length} sorties · mis à jour le ${new Date(data.fetchedAt).toLocaleString('fr-FR', { dateStyle: 'long', timeStyle: 'short' })}`;
 
   return (
     <>
@@ -48,7 +46,7 @@ export function App() {
         {state.status === 'empty' && <WelcomeScreen />}
         {data && <Dashboard data={data} period={period} layout={layout} editing={editing} onLayoutChange={setLayout} />}
       </main>
-      <Footer info={footerInfo} />
+      <Footer info={footerInfo} demo={data?.demo} />
     </>
   );
 }

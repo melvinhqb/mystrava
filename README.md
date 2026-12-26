@@ -6,6 +6,9 @@
 
 **Tableau de bord public de mes performances en course à pied, alimenté par l'API Strava.**
 
+**[Voir la démo →](https://mystrava.demo.melvinhqb.com)** (données fictives, John Doe)
+
+[![Démo](https://github.com/melvinhqb/mystrava/actions/workflows/deploy-demo.yml/badge.svg)](https://github.com/melvinhqb/mystrava/actions/workflows/deploy-demo.yml)
 [![Déploiement](https://github.com/melvinhqb/mystrava/actions/workflows/deploy.yml/badge.svg)](https://github.com/melvinhqb/mystrava/actions/workflows/deploy.yml)
 [![Release](https://img.shields.io/github/v/release/melvinhqb/mystrava)](https://github.com/melvinhqb/mystrava/releases)
 
@@ -35,7 +38,7 @@ jamais commitées dans le dépôt, et aucun secret ni connexion n'est nécessair
 - **Calendrier** des sorties sur un an, jours de sortie préférés, répartition des distances
 - **Dernières sorties** (liens vers Strava) et totaux de l'athlète
 - **Carte des sorties** : heatmap des tracés de la période (nombre de passages) sur un fond OpenStreetMap, centrés sur la zone la plus parcourue
-- **Données de démo** en dev : sans `data.json` local, l'app affiche des données fictives
+- **Données de démo** en ligne et en dev : sans `data.json` local, l'app affiche des données fictives
 
 Seules les activités `Run`, `TrailRun` et `VirtualRun` visibles par tous sont prises en compte (ni « Abonnés », ni « Moi uniquement »).
 Le site demande aux moteurs de recherche de ne pas le référencer (`noindex`). Les tracés GPS publiés sont
@@ -65,6 +68,7 @@ npm run storybook    # http://localhost:6006
 | --- | --- |
 | `npm run dev` | Serveur de développement |
 | `npm run build` | Vérification des types + build de production dans `dist/` |
+| `npm run build:demo` | Build de la démo en ligne (données fictives) dans `dist-demo/` |
 | `npm run preview` | Sert le build de production |
 | `npm run lint` | ESLint |
 | `npm run typecheck` | Vérification des types seule |

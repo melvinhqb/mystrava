@@ -12,6 +12,6 @@ type Story = StoryObj<typeof meta>;
 
 export const AvecDonnees: Story = { args: { info: '73 sorties · mis à jour le 19 octobre 2026 à 07:17' } };
 
-export const Demo: Story = { args: { info: 'Mode démo : données fictives' } };
+export const Demo: Story = { args: { demo: true } };
 
 export const SansDonnees: Story = {};

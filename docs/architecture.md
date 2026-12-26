@@ -41,7 +41,7 @@ Règles :
 
 ## Flux de données
 
-1. `useStravaData` charge `data.json` ; en dev, s'il est absent, il se rabat sur `makeDemoData()`.
+1. `useStravaData` charge `data.json` ; en dev, s'il est absent, il se rabat sur `makeDemoData()`. Le build de démo (`--mode demo`) utilise toujours `makeDemoData()`.
 2. `toDashboardData` ajoute `startDate` (date locale) à chaque sortie et les trie de la plus récente à la plus ancienne.
 3. `App` gère la période choisie et la disposition personnalisée (`useDashboardLayout`), toutes deux mémorisées dans `localStorage`, et passe les données à `Dashboard`.
 4. `Dashboard` découpe les sorties selon la période (`splitByPeriod`) puis rend les blocs de `layout.ts` dans l'ordre :
