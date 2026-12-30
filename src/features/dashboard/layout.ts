@@ -7,6 +7,7 @@ export type LayoutItem = { [K in BlockId]: { block: K; size?: BlockSize<K>; opti
 /** Disposition du tableau de bord, dans l'ordre de remplissage de la grille (4 colonnes). */
 export type DashboardLayout = readonly LayoutItem[];
 
+/** Disposition d'origine, utilisée si le fichier de configuration n'en définit pas (et par Storybook). */
 export const defaultLayout: DashboardLayout = [
   { block: 'distance', size: '2:2' },
   { block: 'kpi-runs', size: '1:1' },

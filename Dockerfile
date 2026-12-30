@@ -32,8 +32,11 @@ ENV NODE_ENV=production \
 WORKDIR /app
 # package.json fournit "type": "module" aux scripts TypeScript exécutés par Node.
 COPY --chown=node:node package.json ./
-COPY --chown=node:node scripts/fetch-strava.ts scripts/server.ts ./scripts/
+COPY --chown=node:node scripts/config.ts scripts/fetch-strava.ts scripts/server.ts ./scripts/
 COPY --chown=node:node src/lib/polyline.ts ./src/lib/
+COPY --chown=node:node src/config ./src/config
+# Seule dépendance du serveur, pour lire un mystrava.config.yml monté dans le conteneur.
+COPY --from=build --chown=node:node /app/node_modules/yaml ./node_modules/yaml
 COPY --from=build --chown=node:node /app/dist ./dist
 USER node
 EXPOSE 8080

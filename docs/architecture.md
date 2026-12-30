@@ -23,6 +23,7 @@ Le code suit une organisation **par fonctionnalité** (*feature-based*), courant
 | --- | --- | --- |
 | `src/types/` | Types du format `data.json` (`RawRun`, `Run`, `StravaData`…) | — |
 | `src/lib/` | Fonctions pures : dates, formatage fr-FR | `types` |
+| `src/config/` | Format, valeurs par défaut et vérification de `mystrava.config.yml`, formats des blocs, couleurs du thème | `types` |
 | `src/api/` | Chargement et normalisation de `data.json`, générateur de démo | `lib`, `types` |
 | `src/hooks/` | Hooks partagés (`useElementSize`, `usePersistentState`, `useStravaData`) | `api`, `lib`, `types` |
 | `src/components/ui/` | Briques visuelles génériques, sans logique métier | `hooks`, `lib` |
@@ -45,6 +46,13 @@ Règles :
 4. `Dashboard` découpe les sorties selon la période (`splitByPeriod`) puis rend les blocs de `layout.ts` dans l'ordre :
    - les tuiles liées à la période reçoivent les sorties de la période (et de la précédente pour les comparaisons) ;
    - les tendances (semaines, mois, calendrier, dernières sorties) reçoivent toutes les sorties.
+
+## Configuration
+
+`scripts/config.ts` lit `mystrava.config.yml`, le vérifie (`src/config/schema.ts`) et l'inscrit dans `index.html`, entre
+les repères `app-config` : JSON lu par `readConfig()`, variables CSS du thème, favicon. Le navigateur n'a donc ni requête
+ni lecteur YAML en plus, et la page s'affiche directement avec la bonne couleur. Vite le fait en dev et au build ; le
+serveur Docker le refait au démarrage si un fichier est monté. Voir [configuration.md](configuration.md).
 
 ## Format de `data.json`
 

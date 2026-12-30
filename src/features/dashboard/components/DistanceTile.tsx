@@ -88,9 +88,9 @@ function Sparkline({ values }: { values: number[] }) {
     const [lx, ly] = pts[pts.length - 1];
     svg = (
       <svg viewBox={`0 0 ${w} ${h}`}>
-        <polygon points={`0,${h} ${line} ${w},${h}`} fill="rgba(255,255,255,.18)" />
-        <polyline points={line} fill="none" stroke="#fff" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
-        <circle cx={lx} cy={ly} r="4.5" fill="#fff" />
+        <polygon points={`0,${h} ${line} ${w},${h}`} fill="var(--on-accent)" fillOpacity=".18" />
+        <polyline points={line} fill="none" stroke="var(--on-accent)" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+        <circle cx={lx} cy={ly} r="4.5" fill="var(--on-accent)" />
       </svg>
     );
   }

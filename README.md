@@ -37,6 +37,7 @@ dans le dépôt, et aucun secret ni connexion n'est nécessaire côté visiteur.
 - **Calendrier** des sorties sur un an, jours de sortie préférés, répartition des distances
 - **Dernières sorties** (liens vers Strava) et totaux de l'athlète
 - **Carte des sorties** : heatmap des tracés de la période (nombre de passages) sur un fond OpenStreetMap, centrés sur la zone la plus parcourue
+- **Configuration** dans un fichier YAML : disposition, couleur, période, personnalisation par les visiteurs
 - **Données de démo** en ligne et en dev : sans `data.json` local, l'app affiche des données fictives
 
 Seules les activités `Run`, `TrailRun` et `VirtualRun` visibles par tous sont prises en compte (ni « Abonnés », ni « Moi uniquement »).
@@ -70,6 +71,7 @@ npm run storybook    # http://localhost:6006
 | `npm run build:demo` | Build de la démo en ligne (données fictives) dans `dist-demo/` |
 | `npm run preview` | Sert le build de production |
 | `npm run lint` | ESLint |
+| `npm test` | Tests de la configuration |
 | `npm run typecheck` | Vérification des types seule |
 | `npm run storybook` | Storybook en développement |
 | `npm run build-storybook` | Build statique de Storybook dans `dist/storybook/` |
@@ -92,6 +94,7 @@ Détails dans [docs/docker.md](docs/docker.md).
 ```
 src/
 ├── app/            # Composant racine
+├── config/         # Format de mystrava.config.yml, couleurs du thème
 ├── api/            # Chargement de data.json et données de démo
 ├── components/
 │   ├── ui/         # Briques génériques (Tile, StatTile, BarChart…)
@@ -104,6 +107,7 @@ src/
 ├── styles/         # CSS global et variables de thème
 └── types/          # Types du format data.json
 scripts/
+├── config.ts       # Lecture de mystrava.config.yml et ajout à index.html
 ├── fetch-strava.ts # Synchronisation avec l'API Strava
 └── server.ts       # Serveur de l'image Docker
 ```
@@ -112,6 +116,7 @@ Détails dans [docs/architecture.md](docs/architecture.md).
 
 ## Documentation
 
+- [Configuration](docs/configuration.md) — `mystrava.config.yml` : disposition, couleur, options
 - [Architecture](docs/architecture.md) — organisation du code, flux de données, conventions
 - [Développement et Storybook](docs/development.md) — travailler sur l'interface, écrire des stories
 - [Configuration Strava](docs/strava-setup.md) — créer l'application Strava et les secrets du dépôt

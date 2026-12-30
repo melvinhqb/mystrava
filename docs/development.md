@@ -99,25 +99,24 @@ Couvrez au minimum l'état nominal, l'état vide et les cas limites (noms longs,
 
 ## Personnaliser la disposition
 
-La grille est assemblée *as code* dans `src/features/dashboard/layout.ts` : une liste ordonnée de blocs,
+La disposition par défaut se règle dans `mystrava.config.yml` ([configuration.md](configuration.md)) : une liste ordonnée de blocs,
 chacun avec un format `colonnes:lignes` sur une grille de 4 colonnes (`1:1`, `2:1`, `1:2`, `2:2`, `4:1`…).
 Toutes les lignes ont la même hauteur (`--row` dans `global.css` : 200 px, 150 px sur mobile) et toutes les
 colonnes la même largeur : deux tuiles qui occupent autant de lignes ou de colonnes ont exactement la même taille,
 quel que soit leur contenu. Une tuile `1:1` est donc toujours plus large que haute, et c'est au contenu de
 s'adapter au format (les listes affichent autant d'éléments entiers que la place le permet).
 
-```ts
-export const defaultLayout: DashboardLayout = [
-  { block: 'distance', size: '2:2' },
-  { block: 'kpi-runs' },            // sans `size` : le premier format du bloc
-  { block: 'streak', size: '4:1' },
-];
+```yaml
+layout:
+  - { block: distance, size: "2:2" }
+  - { block: kpi-runs } # sans `size` : le premier format du bloc
+  - { block: streak, size: "4:1" }
 ```
 
-Les formats acceptés par chaque bloc sont déclarés dans `blocks.tsx` ; TypeScript refuse un format qu'un bloc
+Les formats acceptés par chaque bloc sont déclarés dans `src/config/blocks.ts` ; le build refuse un format qu'un bloc
 ne supporte pas. Sur tablette et mobile, les tuiles larges sont ramenées à la largeur de l'écran.
 
-`defaultLayout` est la disposition par défaut. Dans l'application, le bouton **Personnaliser** permet aussi
+Sans `layout` dans le fichier, `defaultLayout` (`src/features/dashboard/layout.ts`) s'applique. Dans l'application, le bouton **Personnaliser** permet aussi
 de la modifier à la manière d'un écran d'accueil de téléphone :
 
 - **×** retire un widget, la tuile **+ Ajouter un widget** ouvre le catalogue des widgets absents, dans chacun de leurs formats ;
@@ -134,7 +133,7 @@ avec `editing` et `onOptionsChange`.
 ```
 
 Cette disposition personnalisée est enregistrée dans le navigateur (`localStorage`, clé `running.layout`) ;
-**Réinitialiser** revient à `defaultLayout`. Une sauvegarde est relue avec tolérance (`parseLayout`) :
+**Réinitialiser** revient à la disposition par défaut. Une sauvegarde est relue avec tolérance (`parseLayout`) :
 les blocs disparus sont ignorés et les formats qui ne sont plus supportés reviennent au format par défaut.
 
 Chaque widget se décline en **small** (`1:1`, l'essentiel), **medium** (`2:1`, + un graphique)
@@ -155,6 +154,7 @@ et **large** (`2:2`, + des détails), quand son contenu s'y prête.
 ```sh
 npm run lint
 npm run typecheck
+npm test
 ```
 
-La CI (`.github/workflows/ci.yml`) exécute lint, build et build Storybook sur chaque pull request.
+La CI (`.github/workflows/ci.yml`) exécute lint, tests, build et build Storybook sur chaque pull request.

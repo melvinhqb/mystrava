@@ -35,10 +35,20 @@ services:
     restart: unless-stopped
 ```
 
+## Configuration
+
+Pour choisir la disposition, la couleur et les autres options ([configuration.md](configuration.md)), montez votre
+fichier dans le conteneur. Il est lu au démarrage : relancez le conteneur après une modification.
+
+```sh
+docker run -d -p 8080:8080 --env-file .env \
+  -v ./mystrava.config.yml:/app/mystrava.config.yml:ro ghcr.io/melvinhqb/mystrava:latest
+```
+
 ## Fonctionnement
 
 L'image ne contient **ni données ni secrets** : seulement le build statique (`dist/`), le binaire Node et
-deux scripts.
+trois scripts.
 
 - `scripts/server.ts` (processus principal) sert le site et expose `/healthz` pour le `HEALTHCHECK`.
 - Au démarrage puis toutes les `SYNC_INTERVAL_HOURS` heures, il appelle `syncStrava()` de
@@ -50,6 +60,7 @@ deux scripts.
 | --- | --- | --- |
 | `STRAVA_CLIENT_ID`, `STRAVA_CLIENT_SECRET`, `STRAVA_REFRESH_TOKEN` | — | Accès à l'API Strava |
 | `SYNC_INTERVAL_HOURS` | `12` | Fréquence de rafraîchissement des données |
+| `MYSTRAVA_CONFIG` | `mystrava.config.yml` | Fichier de configuration à lire au démarrage |
 | `PORT` | `8080` | Port d'écoute |
 
 Le conteneur tourne avec l'utilisateur non privilégié `node`. Les fichiers de `assets/` (noms avec hash)

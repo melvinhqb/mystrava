@@ -7,8 +7,6 @@ export const PERIODS: { value: Period; label: string; description: string }[] = 
   { value: 'all', label: 'Tout', description: 'depuis la première sortie' },
 ];
 
-export const DEFAULT_PERIOD: Period = '365';
-
 export const isPeriod = (v: string): v is Period => PERIODS.some((p) => p.value === v);
 
 export const periodDescription = (p: Period) => PERIODS.find((x) => x.value === p)!.description;
